@@ -1,4 +1,6 @@
-export function LocLookup(locName, location) {
+import { BukkitLocation } from "./Types/PaperTypes";
+
+export function LocLookup(locName: string, location: BukkitLocation) {
   if (locName != null)
     return locName;
 
