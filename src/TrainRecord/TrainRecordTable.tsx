@@ -53,7 +53,7 @@ export default function TrainRecordTable({trainName, trainRecord, onChangeData})
     onChangeData(list);
   }
 
-  const columns = useMemo(() => [
+  const columns = [
     {
       accessorFn: (row) => {
         return UnitUtil.MilliTimeStrToHHmmss(row["recordedAt"]);
@@ -95,7 +95,7 @@ export default function TrainRecordTable({trainName, trainRecord, onChangeData})
       enableEditing: false, 
       size: 100
     }, 
-  ]);
+  ];
 
   const table = useMantineReactTable({
     data: data, 
