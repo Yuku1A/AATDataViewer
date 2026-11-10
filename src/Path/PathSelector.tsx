@@ -1,5 +1,5 @@
 import { Button, Flex, Grid, MantineProvider, Modal, Space, Text, TextInput } from "@mantine/core";
-import { createMRTColumnHelper, MantineReactTable, useMantineReactTable } from "mantine-react-table";
+import { createMRTColumnHelper, MantineReactTable, useMantineReactTable } from "mantine-react-table-open";
 import { useState, useMemo, useContext } from "react";
 import { CreateWindowContext } from "../CreateWindowContext";
 import { Menu } from "@mantine/core";

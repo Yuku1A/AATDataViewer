@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { MantineReactTable, useMantineReactTable } from "mantine-react-table";
+import { MantineReactTable, useMantineReactTable } from "mantine-react-table-open";
 import * as UnitUtil from "../Util/UnitUtil"
 import { MantineProvider } from "@mantine/core";
 import { useAppSelector } from "../hook";

@@ -1,5 +1,5 @@
 import { useContext, useMemo, useState } from "react";
-import { MantineReactTable, useMantineReactTable } from "mantine-react-table";
+import { MantineReactTable, useMantineReactTable } from "mantine-react-table-open";
 import dayjs from "dayjs";
 import duration from "dayjs/plugin/duration"
 import * as UnitUtil from "../Util/UnitUtil"

@@ -1,5 +1,5 @@
 import { MantineProvider } from "@mantine/core";
-import { MantineReactTable, useMantineReactTable } from "mantine-react-table";
+import { MantineReactTable, useMantineReactTable } from "mantine-react-table-open";
 import { useMemo, useContext } from "react";
 import { CreateWindowContext } from "../CreateWindowContext";
 import { useSelector } from "react-redux";

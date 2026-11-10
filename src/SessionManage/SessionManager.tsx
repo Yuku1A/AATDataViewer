@@ -1,7 +1,7 @@
 import "./SessionManager.css";
 import { useMemo, useState } from "react";
 import { Button, MantineProvider, Menu, Modal, TextInput } from "@mantine/core";
-import { createMRTColumnHelper, MantineReactTable, useMantineReactTable } from "mantine-react-table";
+import { createMRTColumnHelper, MantineReactTable, useMantineReactTable } from "mantine-react-table-open";
 import { useLiveQuery } from "dexie-react-hooks";
 import * as db from "./db";
 import { useAppDispatch, useAppSelector } from "../hook";

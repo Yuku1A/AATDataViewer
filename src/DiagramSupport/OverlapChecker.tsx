@@ -7,7 +7,7 @@ import { PathAction, PathMutex } from "../Path/PathTypes";
 import { generatePathMutex } from "../Path/PathLogic";
 import { checkPathOverlap } from "../Path/PathOverlap";
 import { LSpawnInfo } from "../LSpawn/LSpawnType";
-import { createMRTColumnHelper, MantineReactTable, useMantineReactTable } from "mantine-react-table";
+import { createMRTColumnHelper, MantineReactTable, useMantineReactTable } from "mantine-react-table-open";
 import { MantineProvider } from "@mantine/core";
 import { MilliTimeStrToHHmmss } from "../Util/UnitUtil";
 
