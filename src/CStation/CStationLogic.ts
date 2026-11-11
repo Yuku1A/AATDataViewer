@@ -1,4 +1,7 @@
-import { TrainRecordList, TrainRecordStore } from "../TrainRecord/TrainRecordSlice";
+import {
+  TrainRecordList,
+  TrainRecordStore,
+} from "../TrainRecord/TrainRecordSlice";
 import { LSpawnListStore } from "../LSpawn/LSpawnSlice";
 import { OPTimer } from "../OPTimer/OPTimerTypes";
 import { CStationAction } from "./CStationTypes";
@@ -9,7 +12,7 @@ export type CalcTrainEntry = {
   trainName: string;
   lSpawnInfo: LSpawnInfo;
   trainRecord: TrainRecordList;
-}
+};
 
 export function sortCStationActions(cStationActions: CStationAction[]) {
   return cStationActions.sort((a, b) => {
@@ -19,32 +22,41 @@ export function sortCStationActions(cStationActions: CStationAction[]) {
 
 /**
  * CStationに対する列車の動きをシミュレート
- * @param cStationName 
- * @param trainRecordStore 
- * @param lSpawnListStore 
- * @param opTimer 
- * @returns 
+ * @param cStationName
+ * @param trainRecordStore
+ * @param lSpawnListStore
+ * @param opTimer
+ * @returns
  */
 export function cStationSimulate(
-  cStationName: string, trainRecordStore: TrainRecordStore, lSpawnListStore: LSpawnListStore, opTimer: OPTimer
+  cStationName: string,
+  trainRecordStore: TrainRecordStore,
+  lSpawnListStore: LSpawnListStore,
+  opTimer: OPTimer,
 ) {
   // まず、実際に計算が必要な列車の情報を集める
   const trainRecords = collectTrainAtCStation(trainRecordStore, cStationName);
 
   // 計算に必要な情報を列車に紐づける
   const trainList = calcTrainsFromTrainList(trainRecords, lSpawnListStore);
-  
+
   // 実際の計算をする
-  const actionListInCStation = calcActionListInCStation(cStationName, trainList, opTimer);
+  const actionListInCStation = calcActionListInCStation(
+    cStationName,
+    trainList,
+    opTimer,
+  );
 
   // できたはず
   return sortCStationActions(actionListInCStation);
 }
 
 export function calcActionListInCStation(
-  cStationName: string, calcTrainList: CalcTrainEntry[], opTimer: OPTimer
+  cStationName: string,
+  calcTrainList: CalcTrainEntry[],
+  opTimer: OPTimer,
 ) {
-  const actionListInCStation: CStationAction[] = []
+  const actionListInCStation: CStationAction[] = [];
   for (const train of calcTrainList) {
     // 実際に計算する列車
     for (const recEntry of train.trainRecord.list) {
@@ -52,16 +64,18 @@ export function calcActionListInCStation(
       const record = recEntry.trainRecord;
       if (record.signName === cStationName) {
         const timeRaw = TimeCalcInInterval(
-          train.lSpawnInfo.info.scheduleTime, recEntry.recordedAt, opTimer.Interval
+          train.lSpawnInfo.info.scheduleTime,
+          recEntry.recordedAt,
+          opTimer.Interval,
         );
         actionListInCStation.push({
-          timeAt: timeRaw, 
-          action: record.actionType, 
-          acted: record.acted, 
-          trainName: train.trainName, 
-          lSpawnInfo: train.lSpawnInfo, 
-          cStationName: cStationName
-        })
+          timeAt: timeRaw,
+          action: record.actionType,
+          acted: record.acted,
+          trainName: train.trainName,
+          lSpawnInfo: train.lSpawnInfo,
+          cStationName: cStationName,
+        });
       }
     }
   }
@@ -71,12 +85,13 @@ export function calcActionListInCStation(
 
 /**
  * LSpawnとTrainRecordから実際に存在する列車を計算する
- * @param trainRecords 
- * @param lSpawnListStore 
- * @returns 
+ * @param trainRecords
+ * @param lSpawnListStore
+ * @returns
  */
 export function calcTrainsFromTrainList(
-  trainRecords: TrainRecordStore, lSpawnListStore: LSpawnListStore
+  trainRecords: TrainRecordStore,
+  lSpawnListStore: LSpawnListStore,
 ) {
   const trainList: CalcTrainEntry[] = [];
   for (const lSpawnSignName of Object.keys(lSpawnListStore)) {
@@ -87,12 +102,12 @@ export function calcTrainsFromTrainList(
       for (const trainName of Object.keys(trainRecords)) {
         if (entry.spawnTrainName === trainName) {
           trainList.push({
-            trainName: trainName, 
-            trainRecord: trainRecords[trainName], 
+            trainName: trainName,
+            trainRecord: trainRecords[trainName],
             lSpawnInfo: {
-              info: entry, 
-              signName: lSpawnSignName
-            }
+              info: entry,
+              signName: lSpawnSignName,
+            },
           });
         }
       }
@@ -104,14 +119,14 @@ export function calcTrainsFromTrainList(
 
 /**
  * CStationに関連する列車の名前とTrainRecordを収集する
- * @param trainRecordStore 
- * @param cStationName 
- * @returns 
+ * @param trainRecordStore
+ * @param cStationName
+ * @returns
  */
 export function collectTrainAtCStation(
-  trainRecordStore: TrainRecordStore, cStationName: string
+  trainRecordStore: TrainRecordStore,
+  cStationName: string,
 ) {
-  
   const trainRecords: TrainRecordStore = {};
   for (const train of Object.keys(trainRecordStore)) {
     // 列車ごと
@@ -136,15 +151,14 @@ export function collectTrainAtCStation(
 export function collectCStation(trainRecordStore: TrainRecordStore) {
   const stationNameList: string[] = [];
   for (const key of Object.keys(trainRecordStore)) {
-    const recordList = trainRecordStore[key].list
+    const recordList = trainRecordStore[key].list;
     for (const entry of recordList) {
       const stationName = entry.trainRecord.signName;
       // 被りなくリストに入れる
-      if (stationName == null)
-        continue;
+      if (stationName == null) continue;
       if (!stationNameList.includes(stationName))
         stationNameList.push(stationName);
     }
   }
   return stationNameList;
-} 
+}

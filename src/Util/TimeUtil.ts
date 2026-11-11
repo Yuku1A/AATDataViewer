@@ -1,4 +1,8 @@
-export function TimeCalcInInterval(baseTime: string, addTime: string, interval: string) {
+export function TimeCalcInInterval(
+  baseTime: string,
+  addTime: string,
+  interval: string,
+) {
   const intBaseTime = parseInt(baseTime);
   const intAddTime = parseInt(addTime);
   const intInterval = parseInt(interval);

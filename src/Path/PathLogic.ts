@@ -1,13 +1,25 @@
-import { CalcTrainEntry, calcTrainsFromTrainList, collectTrainAtCStation } from "../CStation/CStationLogic";
+import {
+  CalcTrainEntry,
+  calcTrainsFromTrainList,
+  collectTrainAtCStation,
+} from "../CStation/CStationLogic";
 import { LSpawnListStore } from "../LSpawn/LSpawnSlice";
 import { OPTimer } from "../OPTimer/OPTimerTypes";
 import { TrainRecordStore } from "../TrainRecord/TrainRecordSlice";
-import { PathAction, PathActionType, PathDirection, PathMutex, PathMutexInfo } from "./PathTypes";
+import {
+  PathAction,
+  PathActionType,
+  PathDirection,
+  PathMutex,
+  PathMutexInfo,
+} from "./PathTypes";
 import { TimeCalcInInterval } from "../Util/TimeUtil";
 
 export function generatePathMutex(
-  info: PathMutexInfo, trainRecordStore: TrainRecordStore, 
-  lSpawnStore: LSpawnListStore, opTimer: OPTimer
+  info: PathMutexInfo,
+  trainRecordStore: TrainRecordStore,
+  lSpawnStore: LSpawnListStore,
+  opTimer: OPTimer,
 ): PathMutex {
   const interval = opTimer.Interval;
   const startGateways = info.startGateways;
@@ -16,19 +28,23 @@ export function generatePathMutex(
   const relatedPoints = info.betweenPoints.concat(startGateways, endGateways);
 
   // 計算が必要なCStationの情報の収集
-  const gateways: readonly string[] = info.startGateways.concat(info.endGateways);
+  const gateways: readonly string[] = info.startGateways.concat(
+    info.endGateways,
+  );
 
   // 計算が必要な列車の情報の収集
   const calcTrainRecords: TrainRecordStore = {};
   for (const cStationName of gateways) {
-    Object.assign(calcTrainRecords, collectTrainAtCStation(
-      trainRecordStore, cStationName
-    ));
+    Object.assign(
+      calcTrainRecords,
+      collectTrainAtCStation(trainRecordStore, cStationName),
+    );
   }
 
   // 実際に存在する列車の情報
   const calcTrains: CalcTrainEntry[] = calcTrainsFromTrainList(
-    calcTrainRecords, lSpawnStore
+    calcTrainRecords,
+    lSpawnStore,
   );
 
   const actionList: PathAction[] = [];
@@ -42,28 +58,31 @@ export function generatePathMutex(
     let direction: PathDirection | undefined = undefined;
     let draftEnterEvent: PathAction | undefined = undefined;
 
-    const trainRecord = train.trainRecord.list
-    for (let i = 0 ; i < trainRecord.length ; i++) {
+    const trainRecord = train.trainRecord.list;
+    for (let i = 0; i < trainRecord.length; i++) {
       const event = train.trainRecord.list[i];
       const nowStation = event.trainRecord.signName;
-      if (nowStation === null)
-        continue;
+      if (nowStation === null) continue;
 
       const generatePathAction = (
-        direction: PathDirection, action: PathActionType
+        direction: PathDirection,
+        action: PathActionType,
       ): PathAction => {
         return {
-          timeAt: TimeCalcInInterval(spawnTime, event.recordedAt, interval), 
-          gatewayName: nowStation, 
-          trainName: train.trainName, 
-          direction: direction, 
-          lSpawnInfo: train.lSpawnInfo, 
-          action: action
-        }
-      }
+          timeAt: TimeCalcInInterval(spawnTime, event.recordedAt, interval),
+          gatewayName: nowStation,
+          trainName: train.trainName,
+          direction: direction,
+          lSpawnInfo: train.lSpawnInfo,
+          action: action,
+        };
+      };
 
       // 一般的には両端が交換可能であるなどする場合こっち
-      if (startGateways.includes(nowStation) || endGateways.includes(nowStation)) {
+      if (
+        startGateways.includes(nowStation) ||
+        endGateways.includes(nowStation)
+      ) {
         if (direction === undefined) {
           // enter
           if (event.trainRecord.actionType === "cstation_enter") {
@@ -77,8 +96,7 @@ export function generatePathMutex(
             for (const checking of trainRecord.slice(i + 1)) {
               const signName = checking.trainRecord.signName;
 
-              if (signName === null) 
-                continue;
+              if (signName === null) continue;
               if (!relatedPoints.includes(signName)) {
                 // このPathMutexとは無関係なところに入った
                 break;
@@ -100,8 +118,7 @@ export function generatePathMutex(
             // 片方から入ってその後反対側までいかずに折り返す列車を想定して先読み
             for (const checking of trainRecord.slice(i + 1)) {
               const signName = checking.trainRecord.signName;
-              if (signName === null) 
-                continue;
+              if (signName === null) continue;
               if (!relatedPoints.includes(signName)) {
                 // このPathMutexとは無関係なところに入った
                 break;
@@ -123,7 +140,7 @@ export function generatePathMutex(
           if (direction !== undefined) {
             draftEnterEvent = generatePathAction(direction, "path_enter");
           }
-          
+
           continue;
         }
 
@@ -164,7 +181,7 @@ export function generatePathMutex(
 
   // たぶん終わり
   return {
-    ...info, 
-    actionsList: actionList
-  }
+    ...info,
+    actionsList: actionList,
+  };
 }
