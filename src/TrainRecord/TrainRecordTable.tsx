@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { MantineReactTable, useMantineReactTable } from "mantine-react-table-open";
 import dayjs from "dayjs";
 import duration from "dayjs/plugin/duration"
@@ -8,7 +7,7 @@ import { MantineProvider } from "@mantine/core";
 
 dayjs.extend(duration);
 
-export default function TrainRecordTable({trainName, trainRecord, onChangeData}) {
+export default function TrainRecordTable({trainRecord, onChangeData}) {
 
   const data = trainRecord;
 

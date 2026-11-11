@@ -10,7 +10,7 @@ import { useDispatch } from "react-redux";
 import { addTrainRecord } from "./TrainRecordSlice";
 import TrainRecordView from "./TrainRecordView";
 
-export default function TrainRecordSelector({}) {
+export default function TrainRecordSelector() {
   const trainRecordStore = useSelector(state => state.trainRecordStore);
 
   const createWindow = useContext(CreateWindowContext);
@@ -31,7 +31,7 @@ export default function TrainRecordSelector({}) {
 
   const keys = useMemo(() => Object.keys(trainRecordStore), [trainRecordStore]);
 
-  const columns = useMemo(() => [
+  const columns = [
     {
       accessorFn: (row) => {
         return row;
@@ -40,7 +40,7 @@ export default function TrainRecordSelector({}) {
       header: "TrainRecord", 
       Header: () => (<div></div>), 
     }
-  ])
+  ];
 
   const table = useMantineReactTable({
     data: keys, 

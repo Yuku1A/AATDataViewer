@@ -13,7 +13,7 @@ export default function TrainRecordView({
     return simulateTrainFromLSpawn(
       originalData, spawnTime, interval
     );
-  }, [originalData])
+  }, [originalData, spawnTime, interval]);
 
   const onChangeData = () => { }
 

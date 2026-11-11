@@ -15,7 +15,7 @@ export default function PathTable({pathMutexInfo}: {
 
   const data = useMemo((): PathMutex => {
     return generatePathMutex(pathMutexInfo, trainRecordStore, lSpawnListStore, opTimer);
-  }, [trainRecordStore, lSpawnListStore]);
+  }, [trainRecordStore, lSpawnListStore, opTimer, pathMutexInfo]);
 
   const columns = useMemo(() => [
     {

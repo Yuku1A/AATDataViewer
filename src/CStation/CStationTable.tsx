@@ -19,7 +19,7 @@ export default function CStationTable({CStationName}) {
     const listBeforeSort =  cStationSimulate(
       CStationName, trainRecordStore, lSpawnListStore, opTimer);
       return sortCStationActions(listBeforeSort);
-  }, [trainRecordStore, lSpawnListStore]);
+  }, [trainRecordStore, lSpawnListStore, CStationName, opTimer]);
 
   const columns = useMemo(() => [
     {

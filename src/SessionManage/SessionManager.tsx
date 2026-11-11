@@ -1,5 +1,5 @@
 import "./SessionManager.css";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Button, MantineProvider, Menu, Modal, TextInput } from "@mantine/core";
 import { createMRTColumnHelper, MantineReactTable, useMantineReactTable } from "mantine-react-table-open";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -89,7 +89,7 @@ export default function SessionManager() {
 
   const columnHelper = createMRTColumnHelper<StringWrapper>();
 
-  const columns = useMemo(() => [
+  const columns = [
     columnHelper.accessor((row) => row.value, {
       id: "session", 
       header: "Session", 
@@ -100,7 +100,7 @@ export default function SessionManager() {
         }
       })
     }), 
-  ], []);
+  ];
 
   const table = useMantineReactTable({
     data: sessions, 

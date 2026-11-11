@@ -40,7 +40,7 @@ export default function PathSelector() {
 
   const columnHelper = createMRTColumnHelper<StringWrapper>();
 
-  const columns = useMemo(() => [
+  const columns = [
     columnHelper.accessor((row) => row.value, {
       id: "pathMutex", 
       header: "PathMutex", 
@@ -49,7 +49,7 @@ export default function PathSelector() {
         onClick: () => createTableWindow(cell.getValue())
       })
     }), 
-  ], []);
+  ];
 
   const table = useMantineReactTable({
     data: keys, 

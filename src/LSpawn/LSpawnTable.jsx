@@ -1,4 +1,4 @@
-import { useContext, useMemo, useState } from "react";
+import { useContext, useState } from "react";
 import { MantineReactTable, useMantineReactTable } from "mantine-react-table-open";
 import dayjs from "dayjs";
 import duration from "dayjs/plugin/duration"
@@ -67,7 +67,7 @@ export default function LSpawnTable({LSpawnListName}) {
     table.setEditingRow(null);
   }
 
-  const columns = useMemo(() => [
+  const columns = [
     {
       accessorFn: (row) => {
         return UnitUtil.MilliTimeStrToHHmmss(row["scheduleTime"]);
@@ -85,7 +85,7 @@ export default function LSpawnTable({LSpawnListName}) {
       enableEditing: true, 
       size: 100
     }, 
-  ]);
+  ];
 
   const removeLSpawn = (index) => {
     const list = structuredClone(data);

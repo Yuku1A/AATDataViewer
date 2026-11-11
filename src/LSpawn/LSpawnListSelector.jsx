@@ -5,7 +5,7 @@ import { CreateWindowContext } from "../CreateWindowContext";
 import { useSelector } from "react-redux";
 import LSpawnTable from "./LSpawnTable"
 
-export default function LSpawnListSelector({}) {
+export default function LSpawnListSelector() {
   const lSpawnListStore = useSelector(state => state.lSpawnListStore);
 
   const createWindow = useContext(CreateWindowContext);
@@ -19,7 +19,7 @@ export default function LSpawnListSelector({}) {
 
   const keys = useMemo(() => Object.keys(lSpawnListStore), [lSpawnListStore]);
 
-  const columns = useMemo(() => [
+  const columns = [
     {
       accessorFn: (row) => {
         return row;
@@ -28,7 +28,7 @@ export default function LSpawnListSelector({}) {
       header: "LSpawnList", 
       Header: () => (<div></div>), 
     }
-  ])
+  ];
 
   const table = useMantineReactTable({
     data: keys, 

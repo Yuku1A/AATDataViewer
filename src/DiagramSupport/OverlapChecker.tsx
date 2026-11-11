@@ -32,7 +32,7 @@ export default function OverlapChecker() {
       tempStates[v] = cStationSimulate(v, trainRecordStore, lSpawnListStore, opTimer);
     });
     return tempStates;
-  }, [trainRecordStore, lSpawnListStore]);
+  }, [trainRecordStore, lSpawnListStore, cStationNames, opTimer]);
 
   const cStationResults = useMemo(() => {
     const tempArray: CStationAction[] = [];
@@ -40,7 +40,7 @@ export default function OverlapChecker() {
       tempArray.push(...checkOverlap(cStationStates[v], opTimer.Interval, 7500));
     });
     return tempArray;
-  }, [cStationStates]);
+  }, [cStationStates, opTimer]);
 
   const pathMutexes = useMemo(() => {
     const tempObj: {[K: string]: PathMutex} = {};
@@ -48,7 +48,7 @@ export default function OverlapChecker() {
       tempObj[id] = generatePathMutex(pathMutexInfoStore[id], trainRecordStore, lSpawnListStore, opTimer)
     }
     return tempObj;
-  }, [trainRecordStore, lSpawnListStore, pathMutexInfoStore]);
+  }, [trainRecordStore, lSpawnListStore, pathMutexInfoStore, opTimer]);
 
   const pathResults = useMemo(() => {
     const tempArray: (PathAction & { id: string })[] = [];
@@ -66,7 +66,7 @@ export default function OverlapChecker() {
       }));
     }
     return tempArray;
-  }, [pathMutexes]);
+  }, [pathMutexes, opTimer]);
 
   console.log("path", pathResults);
 
@@ -127,7 +127,7 @@ export default function OverlapChecker() {
       header: "Location", 
       size: 100
     })
-  ], []);
+  ], [columnHelper]);
 
   const table = useMantineReactTable({
     data: viewData, 

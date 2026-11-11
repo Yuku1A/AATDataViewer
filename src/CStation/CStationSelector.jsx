@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import CStationTable from "./CStationTable";
 import { collectCStation } from "./CStationLogic";
 
-export default function CStationSelector({}) {
+export default function CStationSelector() {
   // keyを作る
   const trainRecordStore = useSelector(state => state.trainRecordStore);
 
@@ -23,7 +23,7 @@ export default function CStationSelector({}) {
     ), cStationName + " - CStation", 400, 400);
   }
 
-  const columns = useMemo(() => [
+  const columns = [
     {
       accessorFn: (row) => {
         return row;
@@ -32,7 +32,7 @@ export default function CStationSelector({}) {
       header: "CStation", 
       Header: () => (<div></div>), 
     }
-  ])
+  ];
 
   const table = useMantineReactTable({
     data: keys, 
