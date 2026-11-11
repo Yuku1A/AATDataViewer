@@ -1,4 +1,4 @@
-import * as yaml from "js-yaml"
+import * as yaml from "js-yaml";
 
 export async function readTextFile(file: File) {
   return await file.text();

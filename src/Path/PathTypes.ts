@@ -11,19 +11,19 @@ export type PathAction = {
   readonly direction: PathDirection;
   readonly lSpawnInfo: LSpawnInfo;
   readonly action: PathActionType;
-}
+};
 
 export type PathMutexBase = {
   readonly startGateways: string[];
   readonly endGateways: string[];
   readonly betweenPoints: string[];
   readonly id: string;
-}
+};
 
 /** Reduxなどに保存する場合どうにかしてこれに変換してください */
 export type PathMutexInfo = PathMutexBase & {
-  readonly serializable: true
-}
+  readonly serializable: true;
+};
 
 /** JavaScriptの中に留まる使用を想定したオブジェクトです */
 export type PathMutex = PathMutexBase & {

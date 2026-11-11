@@ -2,7 +2,7 @@ import { Component } from "react";
 
 export default class ErrorBoundary extends Component {
   constructor(props) {
-    super(props)
+    super(props);
     this.state = { hasError: false };
   }
 
@@ -11,8 +11,7 @@ export default class ErrorBoundary extends Component {
   }
 
   render() {
-    if (this.state.hasError)
-      return this.props.fallback;
+    if (this.state.hasError) return this.props.fallback;
     return this.props.children;
   }
 }

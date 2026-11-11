@@ -1,6 +1,6 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import { viteSingleFile } from "vite-plugin-singlefile"
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { viteSingleFile } from "vite-plugin-singlefile";
 import license from "rollup-plugin-license";
 
 // https://vitejs.dev/config/
@@ -9,17 +9,17 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         comments: {
-          legal: true
-        }, 
-      }, 
-    }
-  }, 
+          legal: true,
+        },
+      },
+    },
+  },
   plugins: [
-    react(), 
-    viteSingleFile(), 
+    react(),
+    viteSingleFile(),
     license({
       banner: {
-        commentStyle: "ignored", 
+        commentStyle: "ignored",
         content: `
           Bundle of <%= pkg.name %>
           Dependencies:
@@ -27,8 +27,8 @@ export default defineConfig({
             <% print(dependency.text()) %>
             ---
           <% }) %>
-        `
-      }, 
+        `,
+      },
       thirdParty: {
         includePrivate: true,
         includeSelf: true,
@@ -36,6 +36,5 @@ export default defineConfig({
         output: () => {},
       },
     }),
-
   ],
-})
+});

@@ -1,10 +1,10 @@
 import dayjs from "dayjs";
-import duration from "dayjs/plugin/duration"
+import duration from "dayjs/plugin/duration";
 
 dayjs.extend(duration);
 
 /**
- * 
+ *
  * @param {string} milliTimeStr ミリ秒の整数のstring
  * @returns {duration.Duration}
  */
@@ -18,8 +18,8 @@ export function MilliTimeNumToDuration(milliTimeNum: number) {
 }
 
 /**
- * 
- * @param {duration.Duration} dayjsTime 
+ *
+ * @param {duration.Duration} dayjsTime
  * @returns {string}
  */
 export function DayjsTimeToHHmmss(dayjsTime: duration.Duration) {
@@ -27,8 +27,8 @@ export function DayjsTimeToHHmmss(dayjsTime: duration.Duration) {
 }
 
 /**
- * 
- * @param {string} milliTimeStr 
+ *
+ * @param {string} milliTimeStr
  * @returns {string}
  */
 export function MilliTimeStrToHHmmss(milliTimeStr: string) {
@@ -42,22 +42,22 @@ export function MilliTimeNumToHHmmss(milliTimeNum: number) {
 }
 
 /**
- * 
- * @param {string} HHmmssStr 
+ *
+ * @param {string} HHmmssStr
  * @returns {duration.Duration}
  */
 export function HHmmssToDuration(HHmmssStr: string) {
   const HHmmssArray = HHmmssStr.split(":").map((v) => parseInt(v));
   return dayjs.duration({
-    hours: HHmmssArray[0], 
-    minutes: HHmmssArray[1], 
-    seconds: HHmmssArray[2]
-  })
+    hours: HHmmssArray[0],
+    minutes: HHmmssArray[1],
+    seconds: HHmmssArray[2],
+  });
 }
 
 /**
- * 
- * @param {string} testStr 
+ *
+ * @param {string} testStr
  * @returns {boolean}
  */
 export function isStringHHmmss(testStr: string) {

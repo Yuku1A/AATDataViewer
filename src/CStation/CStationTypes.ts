@@ -1,5 +1,5 @@
-import { LSpawnInfo } from "../LSpawn/LSpawnType"
-import { TrainRecordActionType } from "../TrainRecord/TrainRecordTypes"
+import { LSpawnInfo } from "../LSpawn/LSpawnType";
+import { TrainRecordActionType } from "../TrainRecord/TrainRecordTypes";
 
 export type CStationAction = {
   /** 内部用で使うのみ(Reduxにさえ載らない)のでこれで */
@@ -7,6 +7,6 @@ export type CStationAction = {
   readonly action: TrainRecordActionType;
   readonly acted: boolean;
   readonly trainName: string;
-  readonly lSpawnInfo: LSpawnInfo
+  readonly lSpawnInfo: LSpawnInfo;
   readonly cStationName: string;
-}
+};

@@ -6,10 +6,10 @@
 // pitch: 0.0
 // yaw: 0.0
 export type BukkitLocation = {
-  world_key: string, 
-  x: number, 
-  y: number, 
-  z: number, 
-  pitch: number, 
-  yaw: number
-}
+  world_key: string;
+  x: number;
+  y: number;
+  z: number;
+  pitch: number;
+  yaw: number;
+};
