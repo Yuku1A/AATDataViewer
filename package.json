@@ -39,6 +39,7 @@
     "postcss": "^8.4.35",
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",
+    "prettier": "^3.9.10",
     "rollup-plugin-license": "^3.7.2",
     "typescript": "^5.5.4",
     "typescript-eslint": "^8.72.2",
