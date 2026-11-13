@@ -16,7 +16,7 @@ const lSpawnSlice = createSlice({
   name: "lSpawn",
   initialState: inisital,
   reducers: {
-    loadLSpawnListStore(state, action) {
+    loadLSpawnListStore(_state, action) {
       return action.payload;
     },
     changeLSpawnList: {

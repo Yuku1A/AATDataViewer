@@ -7,7 +7,7 @@ const opTimerSlice = createSlice({
   name: "opTimer",
   initialState: inisital,
   reducers: {
-    loadOPTimerStore(state, action: { payload: OPTimer }) {
+    loadOPTimerStore(_state, action: { payload: OPTimer }) {
       return action.payload;
     },
   },

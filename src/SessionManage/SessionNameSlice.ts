@@ -4,7 +4,7 @@ const sessionNameSlice = createSlice({
   name: "sessionName",
   initialState: "untitled",
   reducers: {
-    changeSessionName(state, action: PayloadAction<string>) {
+    changeSessionName(_state, action: PayloadAction<string>) {
       return action.payload;
     },
   },

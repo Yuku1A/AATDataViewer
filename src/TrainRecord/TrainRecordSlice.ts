@@ -21,7 +21,7 @@ const trainRecordSlice = createSlice({
   initialState: initialState,
   reducers: {
     // このloadはdumpされたymlの"trainrecord"まるごとを引数にとる、他も同様
-    loadTrainRecordStore(state, action: { payload: TrainRecordStore }) {
+    loadTrainRecordStore(_state, action: { payload: TrainRecordStore }) {
       return action.payload;
     },
     changeTrainRecord: {
