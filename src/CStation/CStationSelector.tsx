@@ -5,13 +5,13 @@ import {
 } from "mantine-react-table-open";
 import { useMemo, useContext } from "react";
 import { CreateWindowContext } from "../CreateWindowContext";
-import { useSelector } from "react-redux";
 import CStationTable from "./CStationTable";
 import { collectCStation } from "./CStationLogic";
+import { useAppSelector } from "../hook";
 
 export default function CStationSelector() {
   // keyを作る
-  const trainRecordStore = useSelector((state) => state.trainRecordStore);
+  const trainRecordStore = useAppSelector((state) => state.trainRecordStore);
 
   const keys = useMemo(() => {
     return collectCStation(trainRecordStore);
