@@ -10,13 +10,13 @@ export default defineConfig([
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     plugins: { js },
     extends: [js.configs.recommended],
-    languageOptions: { 
+    languageOptions: {
       globals: globals.browser,
       parserOptions: {
         ecmaFeatures: {
-          jsx: true
-        }
-      }
+          jsx: true,
+        },
+      },
     },
   },
   {
@@ -24,8 +24,8 @@ export default defineConfig([
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: {
-        projectService: true
-      }
+        projectService: true,
+      },
     },
     rules: {
       "@typescript-eslint/no-unsafe-argument": "off",
@@ -36,7 +36,7 @@ export default defineConfig([
       "@typescript-eslint/no-unsafe-assignment": "off",
       "@typescript-eslint/no-unsafe-call": "off",
       "@typescript-eslint/require-await": "off",
-    }
+    },
   },
   // なんか知らないけどcssを有効にするとreactがエラーになる
   // { files: ["**/*.css"], plugins: { css }, language: "css/css", extends: ["css/recommended"] },
