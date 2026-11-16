@@ -1,12 +1,8 @@
-import { MantineProvider } from "@mantine/core";
-import {
-  MantineReactTable,
-  useMantineReactTable,
-} from "mantine-react-table-open";
 import { useMemo, useContext } from "react";
 import { CreateWindowContext } from "../CreateWindowContext";
 import { useSelector } from "react-redux";
 import LSpawnTable from "./LSpawnTable";
+import { ItemSelector } from "../TanstackTable/ItemSelector";
 
 export default function LSpawnListSelector() {
   const lSpawnListStore = useSelector((state) => state.lSpawnListStore);
@@ -23,40 +19,10 @@ export default function LSpawnListSelector() {
 
   const keys = useMemo(() => Object.keys(lSpawnListStore), [lSpawnListStore]);
 
-  const columns = [
-    {
-      accessorFn: (row) => {
-        return row;
-      },
-      id: "lSpawnList",
-      header: "LSpawnList",
-      Header: () => <div></div>,
-    },
-  ];
-
-  const table = useMantineReactTable({
-    data: keys,
-    columns: columns,
-    enableSorting: false,
-    enableDensityToggle: false,
-    enablePagination: false,
-    enableColumnActions: false,
-    enableTopToolbar: false,
-    enableColumnFilters: true,
-    initialState: {
-      density: "xs",
-      showColumnFilters: true,
-    },
-    mantineTableBodyCellProps: ({ cell }) => ({
-      onClick: () => {
-        createTableWindow(cell.getValue());
-      },
-    }),
-  });
-
   return (
-    <MantineProvider>
-      <MantineReactTable table={table} />
-    </MantineProvider>
+    <ItemSelector
+      keys={keys}
+      onClickItem={createTableWindow}
+      itemTypeDisplayName="LSpawnList" />
   );
 }

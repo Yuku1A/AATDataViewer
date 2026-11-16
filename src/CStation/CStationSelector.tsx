@@ -1,13 +1,9 @@
-import { MantineProvider } from "@mantine/core";
-import {
-  MantineReactTable,
-  useMantineReactTable,
-} from "mantine-react-table-open";
 import { useMemo, useContext } from "react";
 import { CreateWindowContext } from "../CreateWindowContext";
 import CStationTable from "./CStationTable";
 import { collectCStation } from "./CStationLogic";
 import { useAppSelector } from "../hook";
+import { ItemSelector } from "../TanstackTable/ItemSelector";
 
 export default function CStationSelector() {
   // keyを作る
@@ -27,40 +23,10 @@ export default function CStationSelector() {
     );
   };
 
-  const columns = [
-    {
-      accessorFn: (row) => {
-        return row;
-      },
-      id: "cStation",
-      header: "CStation",
-      Header: () => <div></div>,
-    },
-  ];
-
-  const table = useMantineReactTable({
-    data: keys,
-    columns: columns,
-    enableSorting: false,
-    enableDensityToggle: false,
-    enablePagination: false,
-    enableColumnActions: false,
-    enableTopToolbar: false,
-    enableColumnFilters: true,
-    initialState: {
-      density: "xs",
-      showColumnFilters: true,
-    },
-    mantineTableBodyCellProps: ({ cell }) => ({
-      onClick: () => {
-        createTableWindow(cell.getValue());
-      },
-    }),
-  });
-
   return (
-    <MantineProvider>
-      <MantineReactTable table={table} />
-    </MantineProvider>
+    <ItemSelector
+      keys={keys}
+      onClickItem={createTableWindow}
+      itemTypeDisplayName="CStation" />
   );
 }
