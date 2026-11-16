@@ -1,11 +1,11 @@
 import { useMemo, useContext } from "react";
 import { CreateWindowContext } from "../CreateWindowContext";
-import { useSelector } from "react-redux";
 import LSpawnTable from "./LSpawnTable";
 import { ItemSelector } from "../TanstackTable/ItemSelector";
+import { useAppSelector } from "../hook";
 
 export default function LSpawnListSelector() {
-  const lSpawnListStore = useSelector((state) => state.lSpawnListStore);
+  const lSpawnListStore = useAppSelector((state) => state.lSpawnListStore);
 
   const createWindow = useContext(CreateWindowContext);
   const createTableWindow = (lSpawnListName) => {
