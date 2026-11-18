@@ -36,7 +36,7 @@ export default defineConfig([
       "@typescript-eslint/no-unsafe-assignment": "off",
       "@typescript-eslint/no-unsafe-call": "off",
       "@typescript-eslint/require-await": "off",
-      "@typescript-eslint/no-unsed-var": "warn",
+      "@typescript-eslint/no-unused-vars": "warn",
     },
   },
   // なんか知らないけどcssを有効にするとreactがエラーになる
