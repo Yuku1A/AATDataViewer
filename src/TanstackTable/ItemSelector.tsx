@@ -1,11 +1,18 @@
-import { ColumnDef, columnFilteringFeature, createFilteredRowModel, filterFn_includesString, tableFeatures, useTable } from "@tanstack/react-table";
+import {
+  ColumnDef,
+  columnFilteringFeature,
+  createFilteredRowModel,
+  filterFn_includesString,
+  tableFeatures,
+  useTable,
+} from "@tanstack/react-table";
 
 import "./ItemSelector.css";
 
 export function ItemSelector(props: {
-  keys: string[], 
-  onClickItem: (itemName: string) => void,
-  itemTypeDisplayName: string
+  keys: string[];
+  onClickItem: (itemName: string) => void;
+  itemTypeDisplayName: string;
 }) {
   type StringWrapper = { str: string };
 
@@ -17,8 +24,8 @@ export function ItemSelector(props: {
     columnFilteringFeature,
     filteredRowModel: createFilteredRowModel(),
     filterFns: {
-      filterFn_includesString
-    }
+      filterFn_includesString,
+    },
   });
 
   const tanstackColumns: Array<
@@ -26,7 +33,7 @@ export function ItemSelector(props: {
   > = [
     {
       accessorKey: "str",
-      filterFn: "filterFn_includesString"
+      filterFn: "filterFn_includesString",
     },
   ];
 
@@ -43,22 +50,29 @@ export function ItemSelector(props: {
         <search key="ItemSearchElement">
           {headerGroup.headers.map((header) => {
             const filterValue = header.column.getFilterValue();
-            const filterStr = typeof filterValue === "string" ? filterValue : "";
+            const filterStr =
+              typeof filterValue === "string" ? filterValue : "";
             return (
               <input
                 type="text"
                 value={filterStr}
                 placeholder={`${props.itemTypeDisplayName}を検索...`}
-                onChange={(event) => header.column.setFilterValue(event.target.value)}
-                key="ItemSearchInput" />
-            )
+                onChange={(event) =>
+                  header.column.setFilterValue(event.target.value)
+                }
+                key="ItemSearchInput"
+              />
+            );
           })}
         </search>
       ))}
       <ul>
         {tanstackTable.getRowModel().rows.map((row) => (
           <li key={row.original.str}>
-            <button type="button" onClick={(e) => props.onClickItem(e.currentTarget.innerText)}>
+            <button
+              type="button"
+              onClick={(e) => props.onClickItem(e.currentTarget.innerText)}
+            >
               {row.original.str}
             </button>
           </li>

@@ -23,6 +23,7 @@ export default function LSpawnListSelector() {
     <ItemSelector
       keys={keys}
       onClickItem={createTableWindow}
-      itemTypeDisplayName="LSpawnList" />
+      itemTypeDisplayName="LSpawnList"
+    />
   );
 }

@@ -27,6 +27,7 @@ export default function CStationSelector() {
     <ItemSelector
       keys={keys}
       onClickItem={createTableWindow}
-      itemTypeDisplayName="CStation" />
+      itemTypeDisplayName="CStation"
+    />
   );
 }
