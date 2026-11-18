@@ -185,7 +185,7 @@ export default function LSpawnTable({ LSpawnListName }) {
     const scheduleTime = scheduleTimeDuration.asMilliseconds();
     const list = structuredClone(data);
     list.push({
-      scheduleTime: scheduleTime,
+      scheduleTime: scheduleTime.toString(),
       spawnTrainName: name,
     });
     onChangeList(list);
