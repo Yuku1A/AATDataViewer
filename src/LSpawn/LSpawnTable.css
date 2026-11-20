@@ -8,3 +8,34 @@
 .lspnAddButton {
   justify-content: end;
 }
+
+.LSpawnTable .EditableTable {
+  width: 100%;
+}
+
+.LSpawnTable .action {
+  width: 80px;
+}
+
+.LSpawnTable .scheduleTime {
+  width: 75px;
+}
+
+.LSpawnTable .spawnTrainName {
+  width: 100%;
+}
+
+.LSpawnTable .LSpawnActionButtons {
+  list-style-type: none;
+  padding-left: 0px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.LSpawnTable .LSpawnActionButtons li {
+  display: inline;
+}
+
+.LSpawnTable .LSpawnActionButtons button {
+  display: inline;
+}

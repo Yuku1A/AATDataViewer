@@ -1,0 +1,11 @@
+.EditableTable .EditableCell__input {
+  width: 100%;
+}
+
+.EditableTable td {
+  text-align: center;
+}
+
+.EditableTable {
+  table-layout: fixed;
+}

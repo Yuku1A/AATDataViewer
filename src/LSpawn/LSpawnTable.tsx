@@ -1,33 +1,22 @@
 import { useContext, useState } from "react";
-import {
-  MantineReactTable,
-  useMantineReactTable,
-} from "mantine-react-table-open";
 import dayjs from "dayjs";
 import duration from "dayjs/plugin/duration";
 import * as UnitUtil from "../Util/UnitUtil";
-import {
-  Button,
-  MantineProvider,
-  Space,
-  Text,
-  TextInput,
-  Box,
-  ActionIcon,
-} from "@mantine/core";
+import { Button, MantineProvider, Space, Text, TextInput } from "@mantine/core";
 import { useDispatch } from "react-redux";
 import { changeLSpawnList } from "./LSpawnSlice";
 import "./LSpawnTable.css";
 import { useDisclosure } from "@mantine/hooks";
 import { Modal } from "@mantine/core";
-import {
-  IconTrashX,
-  IconDatabaseEdit,
-  IconExternalLink,
-} from "@tabler/icons-react";
+import { IconTrashX, IconExternalLink } from "@tabler/icons-react";
 import { CreateWindowContext } from "../CreateWindowContext";
 import TrainRecordFromLSpawn from "./TrainRecordFromLSpawn";
 import { useAppSelector } from "../hook";
+import {
+  EditableTable,
+  EditableTableColumnDef,
+} from "../TanstackTable/EditableTable";
+import { LSpawn } from "./LSpawnType";
 
 dayjs.extend(duration);
 
@@ -49,58 +38,6 @@ export default function LSpawnTable({ LSpawnListName }) {
     dispatch(changeLSpawnList(LSpawnListName, value));
   };
 
-  const onEditRow = ({ table, row, values }) => {
-    // 必要な情報を集める
-    const newScheduleTimeStringHHmmss = values.scheduleTime;
-    const newSpawnTrainName = values.trainName;
-    // チェック
-    if (!UnitUtil.isStringHHmmss(newScheduleTimeStringHHmmss))
-      table.setEditingRow(null);
-
-    // ミリ秒に変換
-    const dayjsNewValue = UnitUtil.HHmmssToDuration(
-      newScheduleTimeStringHHmmss,
-    );
-    const newScheduleTimeNumberMillis = dayjsNewValue.asMilliseconds();
-
-    // Intervalをはみ出してないかチェック
-    const intervalNumberMillis = parseInt(opTimer["Interval"]);
-    if (newScheduleTimeNumberMillis >= intervalNumberMillis)
-      table.setEditingRow(null);
-
-    // 正常だったらうまいこと登録
-    const list = structuredClone(data);
-    const newData = {
-      scheduleTime: newScheduleTimeNumberMillis.toString(),
-      spawnTrainName: newSpawnTrainName,
-    };
-    list[row.index] = newData;
-
-    // 完了
-    onChangeList(list);
-    table.setEditingRow(null);
-  };
-
-  const columns = [
-    {
-      accessorFn: (row) => {
-        return UnitUtil.MilliTimeStrToHHmmss(row["scheduleTime"]);
-      },
-      header: "時間",
-      id: "scheduleTime",
-      grow: false,
-      size: 90,
-    },
-    {
-      accessorFn: (row) => row["spawnTrainName"],
-      header: "列車の名前",
-      id: "trainName",
-      grow: false,
-      enableEditing: true,
-      size: 100,
-    },
-  ];
-
   const removeLSpawn = (index) => {
     const list = structuredClone(data);
     list.splice(index, 1);
@@ -109,8 +46,8 @@ export default function LSpawnTable({ LSpawnListName }) {
 
   const createWindow = useContext(CreateWindowContext);
 
-  const openTrainRecord = (row) => {
-    const rowData = row.original;
+  const openTrainRecord = (lSpawn) => {
+    const rowData = lSpawn;
     console.log(rowData);
     createWindow(
       <TrainRecordFromLSpawn
@@ -126,52 +63,6 @@ export default function LSpawnTable({ LSpawnListName }) {
       400,
     );
   };
-
-  const table = useMantineReactTable({
-    data: data,
-    columns: columns,
-    enableEditing: true,
-    editDisplayMode: "row",
-    enableSorting: false,
-    enablePagination: false,
-    enableColumnActions: false,
-    enableTopToolbar: false,
-    enableDensityToggle: false,
-    initialState: { density: "xs" },
-    layoutMode: "grid",
-    onEditingRowSave: onEditRow,
-    renderRowActions: ({ row }) => (
-      <Box
-        style={{
-          display: "flex",
-          flexWrap: "nowrap",
-          gap: "8px",
-        }}
-      >
-        <ActionIcon
-          onClick={() => table.setEditingRow(row)}
-          variant="subtle"
-          color="black"
-        >
-          <IconDatabaseEdit />
-        </ActionIcon>
-        <ActionIcon
-          variant="subtle"
-          color="black"
-          onClick={() => removeLSpawn(row.index)}
-        >
-          <IconTrashX />
-        </ActionIcon>
-        <ActionIcon
-          variant="subtle"
-          color="black"
-          onClick={() => openTrainRecord(row)}
-        >
-          <IconExternalLink />
-        </ActionIcon>
-      </Box>
-    ),
-  });
 
   const [opened, { open, close }] = useDisclosure(false);
   const [modalKey, setModalKey] = useState("");
@@ -191,6 +82,94 @@ export default function LSpawnTable({ LSpawnListName }) {
     onChangeList(list);
     close();
   };
+
+  const onEditScheduleTime = (rowIndex: number, value: string) => {
+    const newScheduleTimeStrHHmmss = value;
+    // チェック
+    if (!UnitUtil.isStringHHmmss(newScheduleTimeStrHHmmss)) return;
+
+    // ミリ秒に変換
+    const dayjsNewValue = UnitUtil.HHmmssToDuration(newScheduleTimeStrHHmmss);
+    const newScheduleTimeNumberMillis = dayjsNewValue.asMilliseconds();
+
+    // Intervalをはみ出してないかチェック
+    const intervalNumberMillis = parseInt(opTimer["Interval"]);
+    if (newScheduleTimeNumberMillis >= intervalNumberMillis) return;
+
+    // 正常だったらうまいこと登録
+    const list = structuredClone(data);
+    const oldLSpawn = list[rowIndex];
+    const newData = {
+      scheduleTime: newScheduleTimeNumberMillis.toString(),
+      spawnTrainName: oldLSpawn.spawnTrainName,
+    };
+    list[rowIndex] = newData;
+
+    // 完了
+    onChangeList(list);
+  };
+
+  const onEditSpawnTrainName = (rowIndex: number, value: string) => {
+    const list = structuredClone(data);
+    const oldLSpawn = list[rowIndex];
+    const newData = {
+      scheduleTime: oldLSpawn.scheduleTime,
+      spawnTrainName: value,
+    };
+    list[rowIndex] = newData;
+    onChangeList(list);
+  };
+
+  const tanstackColumnDefs: EditableTableColumnDef<LSpawn>[] = [
+    {
+      id: "action",
+      cell: (props) => (
+        <menu className="LSpawnActionButtons">
+          <li>
+            <button
+              onClick={() => {
+                removeLSpawn(props.row.index);
+              }}
+            >
+              <IconTrashX />
+            </button>
+          </li>
+          <li>
+            <button
+              onClick={() => {
+                openTrainRecord(props.row.original);
+              }}
+            >
+              <IconExternalLink />
+            </button>
+          </li>
+        </menu>
+      ),
+    },
+    {
+      accessorFn: (row) => {
+        return UnitUtil.MilliTimeStrToHHmmss(row.scheduleTime);
+      },
+      id: "scheduleTime",
+      header: "時間",
+      meta: {
+        editable: true,
+        updateData: (rowIndex, value) => {
+          onEditScheduleTime(rowIndex, value);
+        },
+      },
+    },
+    {
+      accessorKey: "spawnTrainName",
+      header: "列車の名前",
+      meta: {
+        editable: true,
+        updateData: (rowIndex, value) => {
+          onEditSpawnTrainName(rowIndex, value);
+        },
+      },
+    },
+  ];
 
   return (
     <MantineProvider>
@@ -215,7 +194,9 @@ export default function LSpawnTable({ LSpawnListName }) {
         </Button>
       </div>
 
-      <MantineReactTable table={table} />
+      <div className="LSpawnTable">
+        <EditableTable data={data} columns={tanstackColumnDefs} />
+      </div>
     </MantineProvider>
   );
 }
