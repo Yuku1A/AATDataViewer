@@ -201,7 +201,12 @@ export default function LSpawnTable(props: { LSpawnListName: string }) {
   );
 }
 
-function LSpawnAddModal(props: { opened: boolean, onClose: () => void, onAdd: (scheduleTimeStr: string, spawnTrainName: string) => void, intervalMillisStr: string }) {
+function LSpawnAddModal(props: {
+  opened: boolean;
+  onClose: () => void;
+  onAdd: (scheduleTimeStr: string, spawnTrainName: string) => void;
+  intervalMillisStr: string;
+}) {
   const intervalMillis = parseInt(props.intervalMillisStr);
 
   const [timeValue, setTimeValue] = useState("");
@@ -233,7 +238,12 @@ function LSpawnAddModal(props: { opened: boolean, onClose: () => void, onAdd: (s
   };
 
   return (
-    <Modal opened={props.opened} onClose={props.onClose} centered withCloseButton={false}>
+    <Modal
+      opened={props.opened}
+      onClose={props.onClose}
+      centered
+      withCloseButton={false}
+    >
       <TextInput
         label="スポーンする時間"
         value={timeValue}
