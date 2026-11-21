@@ -1,23 +1,23 @@
-import {
-  MantineReactTable,
-  useMantineReactTable,
-} from "mantine-react-table-open";
-import dayjs from "dayjs";
-import duration from "dayjs/plugin/duration";
 import * as UnitUtil from "../Util/UnitUtil";
 import * as LocLookup from "../LocLookup";
-import { MantineProvider } from "@mantine/core";
+import {
+  EditableTable,
+  EditableTableColumnDef,
+} from "../TanstackTable/EditableTable";
+import { TrainRecordEntry } from "./TrainRecordTypes";
 
-dayjs.extend(duration);
+import "./TrainRecordTable.css";
 
 export default function TrainRecordTable({ trainRecord, onChangeData }) {
   const data = trainRecord;
 
-  const handleTimeEdit = (cell, value) => {
+  const handleTimeEdit = (rowIndex: number, value: string) => {
     // 表示されている数値と実際の数値は異なるので
     // 表示されている数値ベースで差分を計算する
     // 古い表示用の数値
-    const oldDisplayValue = cell.getValue();
+    const oldDisplayValue = UnitUtil.MilliTimeStrToHHmmss(
+      data[rowIndex].recordedAt,
+    );
     if (!UnitUtil.isStringHHmmss(oldDisplayValue)) {
       // 差分計算じゃなくて値を入力するのみとする
       return;
@@ -42,8 +42,7 @@ export default function TrainRecordTable({ trainRecord, onChangeData }) {
 
     // 内部データに差分を適用していく
     const list = structuredClone(data);
-    const cellindex = cell.row.index;
-    for (let i = cellindex; i < list.length; i++) {
+    for (let i = rowIndex; i < list.length; i++) {
       const record = list[i];
       const intOldRecordedAt = parseInt(record.recordedAt);
       const intNewRecordedAt = intOldRecordedAt + diffTimeMillis;
@@ -54,36 +53,27 @@ export default function TrainRecordTable({ trainRecord, onChangeData }) {
     onChangeData(list);
   };
 
-  const columns = [
+  const columns: EditableTableColumnDef<TrainRecordEntry>[] = [
     {
-      accessorFn: (row) => {
-        return UnitUtil.MilliTimeStrToHHmmss(row["recordedAt"]);
-      },
+      accessorFn: (row) => UnitUtil.MilliTimeStrToHHmmss(row["recordedAt"]),
       header: "時間",
       id: "recordedAt",
-      grow: false,
-      size: 90,
-      mantineEditTextInputProps: ({ cell }) => ({
-        onBlur: (event) => {
-          handleTimeEdit(cell, event.target.value);
-        },
-      }),
+      meta: {
+        editable: true,
+        updateData: handleTimeEdit,
+      },
     },
     {
       accessorFn: (row) => {
         const rawActType = row["trainRecord"]["actionType"];
-        if (rawActType === "cstation_leave") {
-          if (!row["trainRecord"]["acted"]) {
-            return "pass";
-          }
+        if (rawActType === "cstation_leave" && !row["trainRecord"]["acted"]) {
+          return "pass";
         }
         return rawActType;
       },
       header: "actionType",
       id: "actiontype",
-      grow: false,
-      enableEditing: false,
-      size: 100,
+      meta: { editable: false },
     },
     {
       accessorFn: (row) => {
@@ -92,29 +82,13 @@ export default function TrainRecordTable({ trainRecord, onChangeData }) {
       },
       header: "場所の名前",
       id: "cstationname",
-      grow: true,
-      enableEditing: false,
-      size: 100,
+      meta: { editable: false },
     },
   ];
 
-  const table = useMantineReactTable({
-    data: data,
-    columns: columns,
-    enableEditing: true,
-    editDisplayMode: "cell",
-    enableSorting: false,
-    enablePagination: false,
-    enableColumnActions: false,
-    enableTopToolbar: false,
-    enableDensityToggle: false,
-    initialState: { density: "xs" },
-    layoutMode: "grid",
-  });
-
   return (
-    <MantineProvider>
-      <MantineReactTable table={table} />
-    </MantineProvider>
+    <div className="TrainRecordTable">
+      <EditableTable data={data} columns={columns} />
+    </div>
   );
 }

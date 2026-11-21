@@ -1,0 +1,11 @@
+.TrainRecordTable .EditableTable {
+  width: 100%;
+}
+
+.TrainRecordTable .recordedAt {
+  width: 75px;
+}
+
+.TrainRecordTable .actiontype {
+  width: 110px;
+}
