@@ -2,7 +2,7 @@ import {
   CalcTrainEntry,
   calcTrainsFromTrainList,
   collectTrainAtCStation,
-} from "../CStation/CStationLogic";
+} from "../CStationSimulate/CStationLogic";
 import { LSpawnListStore } from "../LSpawn/LSpawnSlice";
 import { OPTimer } from "../OPTimer/OPTimerTypes";
 import { TrainRecordStore } from "../TrainRecord/TrainRecordSlice";

@@ -7,7 +7,7 @@ import { CreateWindowContext } from "./CreateWindowContext";
 import { Divider, MantineProvider } from "@mantine/core";
 import { NavLink } from "@mantine/core";
 import LSpawnListSelector from "./LSpawn/LSpawnListSelector";
-import CStationSelector from "./CStation/CStationSelector";
+import CStationSelector from "./CStationSimulate/CStationSelector";
 import SessionManager from "./SessionManage/SessionManager";
 import { useAppSelector } from "./hook";
 import PathSelector from "./Path/PathSelector";

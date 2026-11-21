@@ -1,8 +1,11 @@
 import { useMemo } from "react";
-import { collectCStation, cStationSimulate } from "../CStation/CStationLogic";
-import { checkOverlap } from "../CStation/CStationOverlap";
+import {
+  collectCStation,
+  cStationSimulate,
+} from "../CStationSimulate/CStationLogic";
+import { checkOverlap } from "../CStationSimulate/CStationOverlap";
 import { useAppSelector } from "../hook";
-import { CStationAction } from "../CStation/CStationTypes";
+import { CStationAction } from "../CStationSimulate/CStationTypes";
 import { PathAction, PathMutex } from "../Path/PathTypes";
 import { generatePathMutex } from "../Path/PathLogic";
 import { checkPathOverlap } from "../Path/PathOverlap";
