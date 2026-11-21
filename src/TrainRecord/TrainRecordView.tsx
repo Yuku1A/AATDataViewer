@@ -10,9 +10,12 @@ export default function TrainRecordView({ trainName }) {
 
   const dispatch = useDispatch();
 
-  const onChangeData = (list) => {
-    dispatch(changeTrainRecord(trainName, list));
-  };
-
-  return <TrainRecordTable trainRecord={data} onChangeData={onChangeData} />;
+  return (
+    <TrainRecordTable
+      trainRecord={data}
+      onChangeData={(list) => {
+        dispatch(changeTrainRecord(trainName, list));
+      }}
+    />
+  );
 }

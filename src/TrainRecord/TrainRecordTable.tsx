@@ -8,8 +8,11 @@ import { TrainRecordEntry } from "./TrainRecordTypes";
 
 import "./TrainRecordTable.css";
 
-export default function TrainRecordTable({ trainRecord, onChangeData }) {
-  const data = trainRecord;
+export default function TrainRecordTable(props: {
+  trainRecord: TrainRecordEntry[];
+  onChangeData: (data: TrainRecordEntry[]) => void;
+}) {
+  const data = props.trainRecord;
 
   const handleTimeEdit = (rowIndex: number, value: string) => {
     // 表示されている数値と実際の数値は異なるので
@@ -50,7 +53,7 @@ export default function TrainRecordTable({ trainRecord, onChangeData }) {
     }
 
     // 差分適用完了
-    onChangeData(list);
+    props.onChangeData(list);
   };
 
   const columns: EditableTableColumnDef<TrainRecordEntry>[] = [
