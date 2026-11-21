@@ -14,7 +14,8 @@ export default function ReadYamlData({ children }: { children: ReactNode }) {
     loadData(ymlobj);
   };
 
-  const loadData = (ymlobj) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const loadData = (ymlobj: any) => {
     dispatch(loadTrainRecordStore(ymlobj["trainrecord"]));
     dispatch(loadLSpawnListStore(ymlobj["lspawn"]));
     dispatch(loadOPTimerStore(ymlobj["optimer"]));

@@ -226,7 +226,7 @@ function VariadicTextInput({
 }) {
   const changeInput = (key: string, value: string) => {
     const newValue = [...inputValues];
-    newValue[key].value = value;
+    newValue[parseInt(key)].value = value;
     onInputChanged(newValue);
   };
 

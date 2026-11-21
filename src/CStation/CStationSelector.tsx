@@ -14,7 +14,7 @@ export default function CStationSelector() {
   }, [trainRecordStore]);
 
   const createWindow = useContext(CreateWindowContext);
-  const createTableWindow = (cStationName) => {
+  const createTableWindow = (cStationName: string) => {
     createWindow(
       <CStationTable key={cStationName} CStationName={cStationName} />,
       cStationName + " - CStation",

@@ -20,25 +20,25 @@ import { LSpawn } from "./LSpawnType";
 
 dayjs.extend(duration);
 
-export default function LSpawnTable({ LSpawnListName }) {
+export default function LSpawnTable(props: { LSpawnListName: string }) {
   const dispatch = useDispatch();
 
   const data = useAppSelector((state) => {
-    return state.lSpawnListStore[LSpawnListName].list;
+    return state.lSpawnListStore[props.LSpawnListName].list;
   });
   const opTimer = useAppSelector((state) => state.opTimer);
 
-  const onChangeList = (value) => {
+  const onChangeList = (value: LSpawn[]) => {
     value.sort((a, b) => {
       const aTimeMillis = parseInt(a.scheduleTime);
       const bTimeMillis = parseInt(b.scheduleTime);
 
       return aTimeMillis - bTimeMillis;
     });
-    dispatch(changeLSpawnList(LSpawnListName, value));
+    dispatch(changeLSpawnList(props.LSpawnListName, value));
   };
 
-  const removeLSpawn = (index) => {
+  const removeLSpawn = (index: number) => {
     const list = structuredClone(data);
     list.splice(index, 1);
     onChangeList(list);
@@ -46,7 +46,7 @@ export default function LSpawnTable({ LSpawnListName }) {
 
   const createWindow = useContext(CreateWindowContext);
 
-  const openTrainRecord = (lSpawn) => {
+  const openTrainRecord = (lSpawn: LSpawn) => {
     const rowData = lSpawn;
     console.log(rowData);
     createWindow(
@@ -71,8 +71,8 @@ export default function LSpawnTable({ LSpawnListName }) {
     open();
   };
 
-  const addLSpawn = (time, name) => {
-    const scheduleTimeDuration = UnitUtil.HHmmssToDuration(time);
+  const addLSpawn = (scheduleTimeStr: string, name: string) => {
+    const scheduleTimeDuration = UnitUtil.HHmmssToDuration(scheduleTimeStr);
     const scheduleTime = scheduleTimeDuration.asMilliseconds();
     const list = structuredClone(data);
     list.push({
@@ -178,7 +178,7 @@ export default function LSpawnTable({ LSpawnListName }) {
         onClose={close}
         key={modalKey}
         onAdd={addLSpawn}
-        interval={opTimer.Interval}
+        intervalMillisStr={opTimer.Interval}
       />
       <div className="lspnTop">
         <Text className="lspnTopText">
@@ -201,12 +201,12 @@ export default function LSpawnTable({ LSpawnListName }) {
   );
 }
 
-function LSpawnAddModal({ opened, onClose, onAdd, interval }) {
-  const intervalMillis = parseInt(interval);
+function LSpawnAddModal(props: { opened: boolean, onClose: () => void, onAdd: (scheduleTimeStr: string, spawnTrainName: string) => void, intervalMillisStr: string }) {
+  const intervalMillis = parseInt(props.intervalMillisStr);
 
   const [timeValue, setTimeValue] = useState("");
   const [timeError, setTimeError] = useState(true);
-  const isValidTime = (value) => {
+  const isValidTime = (value: string) => {
     if (UnitUtil.isStringHHmmss(value)) {
       const timeDuration = UnitUtil.HHmmssToDuration(value);
       const timeMillis = timeDuration.asMilliseconds();
@@ -217,7 +217,7 @@ function LSpawnAddModal({ opened, onClose, onAdd, interval }) {
     }
   };
 
-  const inputTimeValue = (value) => {
+  const inputTimeValue = (value: string) => {
     if (isValidTime(value)) setTimeError(false);
     else setTimeError(true);
 
@@ -228,12 +228,12 @@ function LSpawnAddModal({ opened, onClose, onAdd, interval }) {
 
   const onAddButton = () => {
     if (!timeError) {
-      onAdd(timeValue, nameValue);
+      props.onAdd(timeValue, nameValue);
     }
   };
 
   return (
-    <Modal opened={opened} onClose={onClose} centered withCloseButton={false}>
+    <Modal opened={props.opened} onClose={props.onClose} centered withCloseButton={false}>
       <TextInput
         label="スポーンする時間"
         value={timeValue}

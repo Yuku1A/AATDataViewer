@@ -8,7 +8,7 @@ export default function LSpawnListSelector() {
   const lSpawnListStore = useAppSelector((state) => state.lSpawnListStore);
 
   const createWindow = useContext(CreateWindowContext);
-  const createTableWindow = (lSpawnListName) => {
+  const createTableWindow = (lSpawnListName: string) => {
     createWindow(
       <LSpawnTable key={lSpawnListName} LSpawnListName={lSpawnListName} />,
       lSpawnListName + " - LSpawn",

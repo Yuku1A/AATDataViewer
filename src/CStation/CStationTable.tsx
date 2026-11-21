@@ -13,20 +13,20 @@ import { CStationAction } from "./CStationTypes";
 
 dayjs.extend(duration);
 
-export default function CStationTable({ CStationName }) {
+export default function CStationTable(props: { CStationName: string }) {
   const trainRecordStore = useAppSelector((state) => state.trainRecordStore);
   const lSpawnListStore = useAppSelector((state) => state.lSpawnListStore);
   const opTimer = useAppSelector((state) => state.opTimer);
 
   const data = useMemo((): CStationAction[] => {
     const listBeforeSort = cStationSimulate(
-      CStationName,
+      props.CStationName,
       trainRecordStore,
       lSpawnListStore,
       opTimer,
     );
     return sortCStationActions(listBeforeSort);
-  }, [trainRecordStore, lSpawnListStore, CStationName, opTimer]);
+  }, [trainRecordStore, lSpawnListStore, props.CStationName, opTimer]);
 
   const columns = useMemo(
     () => [

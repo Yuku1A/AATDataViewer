@@ -3,9 +3,9 @@ import { changeTrainRecord } from "./TrainRecordSlice";
 import { useDispatch } from "react-redux";
 import { useAppSelector } from "../hook";
 
-export default function TrainRecordView({ trainName }) {
+export default function TrainRecordView(props: { trainName: string }) {
   const data = useAppSelector((state) => {
-    return state.trainRecordStore[trainName].list;
+    return state.trainRecordStore[props.trainName].list;
   });
 
   const dispatch = useDispatch();
@@ -14,7 +14,7 @@ export default function TrainRecordView({ trainName }) {
     <TrainRecordTable
       trainRecord={data}
       onChangeData={(list) => {
-        dispatch(changeTrainRecord(trainName, list));
+        dispatch(changeTrainRecord(props.trainName, list));
       }}
     />
   );
