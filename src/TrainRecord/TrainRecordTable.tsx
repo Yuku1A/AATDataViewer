@@ -65,6 +65,15 @@ export default function TrainRecordTable({ trainRecord, onChangeData }) {
     },
     {
       accessorFn: (row) => {
+        const rec = row["trainRecord"];
+        return LocLookup.LocLookup(rec["signName"], rec["location"]);
+      },
+      header: "場所の名前",
+      id: "cstationname",
+      meta: { editable: false },
+    },
+    {
+      accessorFn: (row) => {
         const rawActType = row["trainRecord"]["actionType"];
         if (rawActType === "cstation_leave" && !row["trainRecord"]["acted"]) {
           return "pass";
@@ -73,15 +82,6 @@ export default function TrainRecordTable({ trainRecord, onChangeData }) {
       },
       header: "actionType",
       id: "actiontype",
-      meta: { editable: false },
-    },
-    {
-      accessorFn: (row) => {
-        const rec = row["trainRecord"];
-        return LocLookup.LocLookup(rec["signName"], rec["location"]);
-      },
-      header: "場所の名前",
-      id: "cstationname",
       meta: { editable: false },
     },
   ];

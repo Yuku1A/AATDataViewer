@@ -1,5 +1,7 @@
 .TrainRecordTable .EditableTable {
   width: 100%;
+  padding-left: 4px;
+  padding-right: 12px;
 }
 
 .TrainRecordTable .recordedAt {
@@ -7,5 +9,5 @@
 }
 
 .TrainRecordTable .actiontype {
-  width: 110px;
+  width: 111px;
 }
