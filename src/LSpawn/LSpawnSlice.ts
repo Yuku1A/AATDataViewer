@@ -10,11 +10,11 @@ interface LSpawnPayload {
   lSpawnListName: string;
 }
 
-const inisital: LSpawnListStore = {};
+const initial: LSpawnListStore = {};
 
 const lSpawnSlice = createSlice({
   name: "lSpawn",
-  initialState: inisital,
+  initialState: initial,
   reducers: {
     loadLSpawnListStore(_state, action) {
       return action.payload;
