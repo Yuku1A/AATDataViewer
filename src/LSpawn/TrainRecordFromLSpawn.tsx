@@ -1,7 +1,7 @@
-import TrainRecordTable from "../TrainRecord/TrainRecordTable";
 import { useMemo } from "react";
 import { useAppSelector } from "../hook";
 import { simulateTrainFromLSpawn } from "./LSpawnLogic";
+import TrainRecordTableReadOnly from "../TrainRecord/TrainRecordTableReadOnly";
 
 export default function TrainRecordView(props: {
   trainName: string;
@@ -20,7 +20,5 @@ export default function TrainRecordView(props: {
     );
   }, [originalData, props.spawnTime, props.interval]);
 
-  const onChangeData = () => {};
-
-  return <TrainRecordTable trainRecord={data} onChangeData={onChangeData} />;
+  return <TrainRecordTableReadOnly trainRecord={data} />;
 }

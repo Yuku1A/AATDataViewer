@@ -1,6 +1,9 @@
-import { BukkitLocation } from "./Types/PaperTypes";
+import { BukkitLocation } from "../Types/PaperTypes";
 
-export function LocLookup(locName: string | null, location: BukkitLocation) {
+export function formatLocationString(
+  locName: string | null,
+  location: BukkitLocation,
+) {
   if (locName != null) return locName;
 
   const intX = Math.floor(location.x);

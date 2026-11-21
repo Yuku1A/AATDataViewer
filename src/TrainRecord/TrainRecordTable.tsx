@@ -1,5 +1,4 @@
 import * as UnitUtil from "../Util/UnitUtil";
-import * as LocLookup from "../LocLookup";
 import {
   EditableTable,
   EditableTableColumnDef,
@@ -7,6 +6,11 @@ import {
 import { TrainRecordEntry } from "./TrainRecordTypes";
 
 import "./TrainRecordTable.css";
+import {
+  getActionType,
+  getLocation,
+  getRecordedAt,
+} from "./TrainRecordRenderUtil";
 
 export default function TrainRecordTable(props: {
   trainRecord: TrainRecordEntry[];
@@ -58,7 +62,7 @@ export default function TrainRecordTable(props: {
 
   const columns: EditableTableColumnDef<TrainRecordEntry>[] = [
     {
-      accessorFn: (row) => UnitUtil.MilliTimeStrToHHmmss(row["recordedAt"]),
+      accessorFn: (row) => getRecordedAt(row),
       header: "時間",
       id: "recordedAt",
       meta: {
@@ -67,22 +71,13 @@ export default function TrainRecordTable(props: {
       },
     },
     {
-      accessorFn: (row) => {
-        const rec = row["trainRecord"];
-        return LocLookup.LocLookup(rec["signName"], rec["location"]);
-      },
+      accessorFn: (row) => getLocation(row),
       header: "場所の名前",
       id: "cstationname",
       meta: { editable: false },
     },
     {
-      accessorFn: (row) => {
-        const rawActType = row["trainRecord"]["actionType"];
-        if (rawActType === "cstation_leave" && !row["trainRecord"]["acted"]) {
-          return "pass";
-        }
-        return rawActType;
-      },
+      accessorFn: (row) => getActionType(row),
       header: "actionType",
       id: "actiontype",
       meta: { editable: false },
