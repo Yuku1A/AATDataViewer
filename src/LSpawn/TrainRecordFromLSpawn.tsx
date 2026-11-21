@@ -3,7 +3,7 @@ import { useAppSelector } from "../hook";
 import { simulateTrainFromLSpawn } from "./LSpawnLogic";
 import TrainRecordTableReadOnly from "../TrainRecord/TrainRecordTableReadOnly";
 
-export default function TrainRecordView(props: {
+export default function TrainRecordFromLSpawn(props: {
   trainName: string;
   spawnTime: string;
   interval: string;
