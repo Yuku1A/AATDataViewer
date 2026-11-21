@@ -1,9 +1,10 @@
 import TrainRecordTable from "./TrainRecordTable";
 import { changeTrainRecord } from "./TrainRecordSlice";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { useAppSelector } from "../hook";
 
 export default function TrainRecordView({ trainName }) {
-  const data = useSelector((state) => {
+  const data = useAppSelector((state) => {
     return state.trainRecordStore[trainName].list;
   });
 
