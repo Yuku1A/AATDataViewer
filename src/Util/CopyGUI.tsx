@@ -3,7 +3,17 @@ import { Modal } from "@mantine/core";
 import { TextInput } from "@mantine/core";
 import { Button } from "@mantine/core";
 
-export default function CopyGUI({ opened, onClose, onCopy, copyFrom }) {
+export default function CopyGUI({
+  opened,
+  onClose,
+  onCopy,
+  copyFrom,
+}: {
+  opened: boolean;
+  onClose: () => void;
+  onCopy: (from: string, to: string) => void;
+  copyFrom: string;
+}) {
   const [value, setValue] = useState(copyFrom + "2");
 
   return (
