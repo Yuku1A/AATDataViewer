@@ -10,7 +10,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import * as db from "./db";
 import { useAppDispatch, useAppSelector } from "../hook";
 import { useDisclosure } from "@mantine/hooks";
-import Session from "./Session";
+import { isSession, Session } from "./Session";
 import { changeSessionName } from "./SessionNameSlice";
 import { loadTrainRecordStore } from "../TrainRecord/TrainRecordSlice";
 import { loadLSpawnListStore } from "../LSpawn/LSpawnSlice";
@@ -20,6 +20,8 @@ import * as FileUtil from "../Util/FileUtil";
 import { saveAs } from "file-saver";
 import { stringArrayToWrapper, StringWrapper } from "../Util/StringWrapper";
 import { loadPathMutexInfo } from "../Path/PathSlice";
+import { loadCStationListStore } from "../CStation/CStationSlice";
+import { loadTrainPresetStore } from "../TrainPreset/TrainPresetSlice";
 
 export default function SessionManager() {
   const tempSessions = useLiveQuery(db.getKeys);
@@ -39,16 +41,20 @@ export default function SessionManager() {
   const pathMutexInfoStore = useAppSelector(
     (state) => state.pathMutexInfoStore,
   );
+  const cStationListStore = useAppSelector((state) => state.cStationListStore);
+  const trainPresetStore = useAppSelector((state) => state.trainPresetStore);
   const dispatch = useAppDispatch();
 
   const createSessionJson = (sessionName: string) => {
-    const newSessionObj = new Session(
-      sessionName,
-      trainRecordStore,
-      opTimer,
-      lSpawnListStore,
-      pathMutexInfoStore,
-    );
+    const newSessionObj = {
+      sessionName: sessionName,
+      trainRecord: trainRecordStore,
+      opTimer: opTimer,
+      lSpawnList: lSpawnListStore,
+      pathMutexInfoStore: pathMutexInfoStore,
+      cStationListStore: cStationListStore,
+      trainPresetStore: trainPresetStore,
+    } satisfies Session;
 
     return JSON.stringify(newSessionObj);
   };
@@ -68,19 +74,21 @@ export default function SessionManager() {
   const loadSession = async (loadSessionName: string) => {
     const sessionJson = await db.get(loadSessionName);
     const sessionObj: unknown = JSON.parse(sessionJson);
-    if (!Session.isThis(sessionObj)) throw new Error();
+    if (!isSession(sessionObj)) throw new Error();
 
     dispatch(changeSessionName(sessionObj.sessionName));
     dispatch(loadLSpawnListStore(sessionObj.lSpawnList));
     dispatch(loadOPTimerStore(sessionObj.opTimer));
     dispatch(loadTrainRecordStore(sessionObj.trainRecord));
-    dispatch(loadPathMutexInfo(sessionObj.pathMutexInfoStore));
+    dispatch(loadPathMutexInfo(sessionObj.pathMutexInfoStore ?? {}));
+    dispatch(loadCStationListStore(sessionObj.cStationListStore ?? {}));
+    dispatch(loadTrainPresetStore(sessionObj.trainPresetStore ?? {}));
   };
 
   const onDropFile = async (file: File) => {
     const text = await FileUtil.readTextFile(file);
     const sessionObj = JSON.parse(text);
-    if (!Session.isThis(sessionObj)) return;
+    if (!isSession(sessionObj)) return;
 
     await db.put(sessionObj.sessionName, text);
   };

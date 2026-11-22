@@ -4,6 +4,8 @@ import lSpawnListReducer from "./LSpawn/LSpawnSlice";
 import opTimerReducer from "./OPTimer/OPTimerSlice";
 import sessionNameReducer from "./SessionManage/SessionNameSlice";
 import PathSlice from "./Path/PathSlice";
+import cStationReducer from "./CStation/CStationSlice";
+import trainPresetReducer from "./TrainPreset/TrainPresetSlice";
 
 export const store = configureStore({
   reducer: {
@@ -12,6 +14,8 @@ export const store = configureStore({
     opTimer: opTimerReducer,
     sessionName: sessionNameReducer,
     pathMutexInfoStore: PathSlice,
+    cStationListStore: cStationReducer,
+    trainPresetStore: trainPresetReducer,
   },
 });
 

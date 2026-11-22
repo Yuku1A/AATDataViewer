@@ -5,6 +5,8 @@ import { loadLSpawnListStore } from "./LSpawn/LSpawnSlice";
 import { loadOPTimerStore } from "./OPTimer/OPTimerSlice";
 import FileDropArea from "./Util/FileDropArea";
 import { ReactNode } from "react";
+import { loadCStationListStore } from "./CStation/CStationSlice";
+import { loadTrainPresetStore } from "./TrainPreset/TrainPresetSlice";
 
 export default function ReadYamlData({ children }: { children: ReactNode }) {
   const dispatch = useDispatch();
@@ -19,6 +21,8 @@ export default function ReadYamlData({ children }: { children: ReactNode }) {
     dispatch(loadTrainRecordStore(ymlobj["trainrecord"]));
     dispatch(loadLSpawnListStore(ymlobj["lspawn"]));
     dispatch(loadOPTimerStore(ymlobj["optimer"]));
+    dispatch(loadCStationListStore(ymlobj["cStationListTemplate"]));
+    dispatch(loadTrainPresetStore(ymlobj["trainpreset"]));
   };
 
   return <FileDropArea onDropFile={onFileDrop}>{children}</FileDropArea>;

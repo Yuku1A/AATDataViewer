@@ -1,14 +1,9 @@
-import { MantineProvider } from "@mantine/core";
-import { useState, useMemo, useContext } from "react";
+import { useState, useMemo, useContext, useRef } from "react";
 import { CreateWindowContext } from "../CreateWindowContext";
-import { useDisclosure } from "@mantine/hooks";
-import CopyGUI from "../Util/CopyGUI";
-import { useDispatch } from "react-redux";
-import { addTrainRecord } from "./TrainRecordSlice";
 import TrainRecordView from "./TrainRecordView";
 import { useAppSelector } from "../hook";
-
 import { ItemSelector } from "../TanstackTable/ItemSelector";
+import { TrainRecordCopyUI } from "./TrainRecordCopyUI";
 
 export default function TrainRecordSelector() {
   const trainRecordStore = useAppSelector((state) => state.trainRecordStore);
@@ -23,32 +18,34 @@ export default function TrainRecordSelector() {
     );
   };
 
-  const dispatch = useDispatch();
-
-  const copyItem = (copyFrom: string, copyTo: string) => {
-    const copyData = structuredClone(trainRecordStore[copyFrom]);
-    dispatch(addTrainRecord(copyTo, copyData.list));
-  };
-
   const keys = useMemo(() => Object.keys(trainRecordStore), [trainRecordStore]);
 
-  const [opened, { open, close }] = useDisclosure(false);
   const [copyFrom, setCopyFrom] = useState("");
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const openDialog = () => {
+    dialogRef.current?.showModal();
+  };
 
   const copyWindow = (copyFrom: string) => {
     setCopyFrom(copyFrom);
-    open();
+    openDialog();
+  };
+
+  const closeCopyWindow = () => {
+    dialogRef.current?.close();
   };
 
   return (
-    <MantineProvider>
-      <CopyGUI
-        opened={opened}
-        onClose={close}
-        onCopy={copyItem}
-        copyFrom={copyFrom}
-        key={copyFrom}
-      />
+    <div>
+      <dialog ref={dialogRef} closedby="any">
+        <TrainRecordCopyUI
+          key={copyFrom}
+          copyFrom={copyFrom}
+          onCompleted={closeCopyWindow}
+        />
+      </dialog>
       <ItemSelector
         keys={keys}
         onClickItem={createTableWindow}
@@ -60,6 +57,6 @@ export default function TrainRecordSelector() {
           },
         }}
       />
-    </MantineProvider>
+    </div>
   );
 }
