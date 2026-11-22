@@ -14,7 +14,7 @@ export default function TrainRecordSelector() {
   const trainRecordStore = useAppSelector((state) => state.trainRecordStore);
 
   const createWindow = useContext(CreateWindowContext);
-  const createTableWindow = (trainName) => {
+  const createTableWindow = (trainName: string) => {
     createWindow(
       <TrainRecordView key={trainName} trainName={trainName} />,
       trainName + " - TrainRecord",
@@ -25,7 +25,7 @@ export default function TrainRecordSelector() {
 
   const dispatch = useDispatch();
 
-  const copyItem = (copyFrom, copyTo) => {
+  const copyItem = (copyFrom: string, copyTo: string) => {
     const copyData = structuredClone(trainRecordStore[copyFrom]);
     dispatch(addTrainRecord(copyTo, copyData.list));
   };
@@ -35,7 +35,7 @@ export default function TrainRecordSelector() {
   const [opened, { open, close }] = useDisclosure(false);
   const [copyFrom, setCopyFrom] = useState("");
 
-  const copyWindow = (copyFrom) => {
+  const copyWindow = (copyFrom: string) => {
     setCopyFrom(copyFrom);
     open();
   };
