@@ -9,10 +9,18 @@ import {
 
 import "./ItemSelector.css";
 
+export type ItemSelectorActions = {
+  [K: string]: {
+    displayName: string;
+    handler: (itemName: string) => void;
+  };
+};
+
 export function ItemSelector(props: {
   keys: string[];
   onClickItem: (itemName: string) => void;
   itemTypeDisplayName: string;
+  actions?: ItemSelectorActions;
 }) {
   type StringWrapper = { str: string };
 
@@ -47,7 +55,7 @@ export function ItemSelector(props: {
   return (
     <nav className="ItemSelector">
       {tanstackTable.getHeaderGroups().map((headerGroup) => (
-        <search key="ItemSearchElement">
+        <search key={`ItemSearchElement-${headerGroup.id}`}>
           {headerGroup.headers.map((header) => {
             const filterValue = header.column.getFilterValue();
             const filterStr =
@@ -60,7 +68,7 @@ export function ItemSelector(props: {
                 onChange={(event) =>
                   header.column.setFilterValue(event.target.value)
                 }
-                key="ItemSearchInput"
+                key={`ItemSearchInput-${header.id}`}
               />
             );
           })}
@@ -68,16 +76,64 @@ export function ItemSelector(props: {
       ))}
       <ul>
         {tanstackTable.getRowModel().rows.map((row) => (
-          <li key={row.original.str}>
-            <button
-              type="button"
-              onClick={(e) => props.onClickItem(e.currentTarget.innerText)}
-            >
-              {row.original.str}
-            </button>
-          </li>
+          <ItemWithAction
+            itemName={row.original.str}
+            onClickItem={props.onClickItem}
+            actions={props.actions}
+            key={row.original.str}
+          />
         ))}
       </ul>
     </nav>
+  );
+}
+
+function ItemWithAction(props: {
+  itemName: string;
+  onClickItem: (itemName: string) => void;
+  actions?: ItemSelectorActions;
+}) {
+  return (
+    <li>
+      {props.actions != null ? (
+        <details>
+          <summary>
+            <ItemButton
+              itemName={props.itemName}
+              onClickItem={props.onClickItem}
+            />
+          </summary>
+          <menu>
+            {props.actions != null &&
+              Object.entries(props.actions).map(([key, action]) => (
+                <li key={key}>
+                  <button
+                    type="button"
+                    onClick={() => action.handler(props.itemName)}
+                  >
+                    {action.displayName}
+                  </button>
+                </li>
+              ))}
+          </menu>
+        </details>
+      ) : (
+        <ItemButton itemName={props.itemName} onClickItem={props.onClickItem} />
+      )}
+    </li>
+  );
+}
+
+function ItemButton(props: {
+  itemName: string;
+  onClickItem: (itemName: string) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => props.onClickItem(e.currentTarget.innerText)}
+    >
+      {props.itemName}
+    </button>
   );
 }

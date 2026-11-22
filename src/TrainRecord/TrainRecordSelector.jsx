@@ -1,20 +1,17 @@
 import { MantineProvider } from "@mantine/core";
-import {
-  MantineReactTable,
-  useMantineReactTable,
-} from "mantine-react-table-open";
 import { useState, useMemo, useContext } from "react";
 import { CreateWindowContext } from "../CreateWindowContext";
-import { useSelector } from "react-redux";
-import { Menu } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import CopyGUI from "../Util/CopyGUI";
 import { useDispatch } from "react-redux";
 import { addTrainRecord } from "./TrainRecordSlice";
 import TrainRecordView from "./TrainRecordView";
+import { useAppSelector } from "../hook";
+
+import { ItemSelector } from "../TanstackTable/ItemSelector";
 
 export default function TrainRecordSelector() {
-  const trainRecordStore = useSelector((state) => state.trainRecordStore);
+  const trainRecordStore = useAppSelector((state) => state.trainRecordStore);
 
   const createWindow = useContext(CreateWindowContext);
   const createTableWindow = (trainName) => {
@@ -35,51 +32,6 @@ export default function TrainRecordSelector() {
 
   const keys = useMemo(() => Object.keys(trainRecordStore), [trainRecordStore]);
 
-  const columns = [
-    {
-      accessorFn: (row) => {
-        return row;
-      },
-      id: "trainName",
-      header: "TrainRecord",
-      Header: () => <div></div>,
-    },
-  ];
-
-  const table = useMantineReactTable({
-    data: keys,
-    columns: columns,
-    enableSorting: false,
-    enableDensityToggle: false,
-    enablePagination: false,
-    enableColumnActions: false,
-    enableTopToolbar: false,
-    enableColumnFilters: true,
-    initialState: {
-      density: "xs",
-      showColumnFilters: true,
-    },
-    mantineTableBodyCellProps: ({ cell }) => ({
-      onClick: () => {
-        createTableWindow(cell.getValue());
-      },
-    }),
-    enableRowActions: true,
-    renderRowActionMenuItems: ({ row }) => (
-      <>
-        <Menu.Item onClick={() => copyWindow(row.getValue("trainName"))}>
-          Copy
-        </Menu.Item>
-      </>
-    ),
-    displayColumnDefOptions: {
-      "mrt-row-actions": {
-        header: "",
-        size: 20,
-      },
-    },
-  });
-
   const [opened, { open, close }] = useDisclosure(false);
   const [copyFrom, setCopyFrom] = useState("");
 
@@ -97,7 +49,17 @@ export default function TrainRecordSelector() {
         copyFrom={copyFrom}
         key={copyFrom}
       />
-      <MantineReactTable table={table} />
+      <ItemSelector
+        keys={keys}
+        onClickItem={createTableWindow}
+        itemTypeDisplayName="TrainRecord"
+        actions={{
+          copy: {
+            displayName: "Copy",
+            handler: copyWindow,
+          },
+        }}
+      />
     </MantineProvider>
   );
 }
