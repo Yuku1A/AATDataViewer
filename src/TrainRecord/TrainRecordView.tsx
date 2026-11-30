@@ -18,17 +18,19 @@ export default function TrainRecordView(props: { trainName: string }) {
     return state.cStationListStore;
   });
 
-  const cStationListName =
-    trainPresetStore[props.trainName]?.cstationListName;
+  const cStationListName = trainPresetStore[props.trainName]?.cstationListName;
   const cStationList =
-    cStationListName == null
-      ? undefined
-      : cStationListStore[cStationListName];
+    cStationListName == null ? undefined : cStationListStore[cStationListName];
 
   console.log("trainpreset", trainPresetStore);
   console.log("cStationList", cStationListStore);
 
-  const data = prepareTrainRecordToDisplay(props.trainName, rawData, trainPresetStore, cStationListStore);
+  const data = prepareTrainRecordToDisplay(
+    props.trainName,
+    rawData,
+    trainPresetStore,
+    cStationListStore,
+  );
 
   const dispatch = useDispatch();
 

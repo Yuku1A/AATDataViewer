@@ -6,7 +6,7 @@ export function prepareTrainRecordToDisplay(
   trainName: string,
   trainRecordList: TrainRecordEntry[],
   trainPresetStore: TrainPresetStore,
-  cStationListStore: CStationListStore
+  cStationListStore: CStationListStore,
 ): TrainRecordDisplayData[] {
   const trainPreset = trainPresetStore[trainName];
   console.log("trainPreset", trainPreset);
@@ -18,7 +18,7 @@ export function prepareTrainRecordToDisplay(
 
   console.log("cStationList", cStationList);
   if (cStationList == null) return trainRecordList;
-  
+
   let cStationListIndex = 0;
   return trainRecordList.map((trainRecordEntry) => {
     if (cStationListIndex >= cStationList.length) return trainRecordEntry;
@@ -36,11 +36,11 @@ export function prepareTrainRecordToDisplay(
       // ここは本来来てはならない場所
       // とりあえずエラーが発生したことはわかるようにする
       return {
-        ...trainRecordEntry, 
+        ...trainRecordEntry,
         cStationInfo: {
           index: cStationListIndex,
-          delay: "ERROR"
-        }
+          delay: "ERROR",
+        },
       };
     }
 
@@ -55,8 +55,8 @@ export function prepareTrainRecordToDisplay(
       ...trainRecordEntry,
       cStationInfo: {
         index: cStationIndex,
-        delay: cStationDelay
-      }
+        delay: cStationDelay,
+      },
     };
   });
 }

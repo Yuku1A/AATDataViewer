@@ -82,7 +82,7 @@ export default function TrainRecordTable(props: {
       accessorFn: (row) => getActionType(row),
       header: "actionType",
       id: "actiontype",
-    }
+    },
   ];
 
   if (isCStationInfoAvailable) {
