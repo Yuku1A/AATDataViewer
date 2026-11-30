@@ -11,3 +11,7 @@
 .TrainRecordTable .actiontype {
   width: 111px;
 }
+
+.TrainRecordTable .delay {
+  width: 50px
+}

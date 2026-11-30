@@ -15,3 +15,12 @@ export type TrainRecordEntry = {
   recordedAt: string;
   trainRecord: TrainRecordInfo;
 };
+
+export type TrainRecordCStationInfo = {
+  delay: string;
+  index: number;
+};
+
+export type TrainRecordDisplayData = TrainRecordEntry & {
+  cStationInfo?: TrainRecordCStationInfo | null;
+};
