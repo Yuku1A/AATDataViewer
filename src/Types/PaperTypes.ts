@@ -1,3 +1,4 @@
+// これはどこかのLocationのYAML
 // ==: org.bukkit.Location
 // world_key: minecraft:overworld
 // x: -24.5
