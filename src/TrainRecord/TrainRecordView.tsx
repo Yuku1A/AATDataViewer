@@ -35,24 +35,30 @@ export default function TrainRecordView(props: { trainName: string }) {
   const dispatch = useDispatch();
 
   return (
-    <TrainRecordTable
-      trainRecord={data}
-      onEditCStationStopTime={(cStationListIndex, delaySeconds, list) => {
-        if (cStationListName == null || cStationList == null) return;
+    <div className="TrainRecordView">
+      {cStationListName != null && (
+        <div>使用されるCStationList: {cStationListName}</div>
+      )}
+      <TrainRecordTable
+        trainRecord={data}
+        onEditCStationStopTime={(cStationListIndex, delaySeconds, list) => {
+          if (cStationListName == null || cStationList == null) return;
 
-        const station = cStationList[cStationListIndex];
-        if (station == null) return;
+          const station = cStationList[cStationListIndex];
+          if (station == null) return;
 
-        const updatedCStationList = cStationList.map((item, index) => {
-          if (index !== cStationListIndex) return item;
-          const signText = [...item.SignText];
-          signText[1] = delaySeconds;
-          return { ...item, SignText: signText };
-        });
+          const updatedCStationList = cStationList.map((item, index) => {
+            if (index !== cStationListIndex) return item;
+            const signText = [...item.SignText];
+            signText[1] = delaySeconds;
+            return { ...item, SignText: signText };
+          });
 
-        dispatch(changeCStationList(cStationListName, updatedCStationList));
-        dispatch(changeTrainRecord(props.trainName, list));
-      }}
-    />
+          dispatch(changeCStationList(cStationListName, updatedCStationList));
+          dispatch(changeTrainRecord(props.trainName, list));
+        }}
+      />
+    </div>
+    
   );
 }
