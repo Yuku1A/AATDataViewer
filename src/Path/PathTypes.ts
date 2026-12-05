@@ -14,8 +14,11 @@ export type PathAction = {
 };
 
 export type PathMutexBase = {
+  /* 片側の入口(startとendは関係ない) */
   readonly startGateways: string[];
+  /* 片側の入口(startとendは関係ない) */
   readonly endGateways: string[];
+  /* 間にあるCStation */
   readonly betweenPoints: string[];
   readonly id: string;
 };
